@@ -51,7 +51,7 @@ docker-compose up -d
 ```
 
 This starts:
-- PostgreSQL on `localhost:5432` (db: `dashboard_dev`, user/pass: `postgres`/`mysecretpassword`)
+- PostgreSQL on `localhost:5432` (db: `dashboard_dev`, user/pass: `postgres`/`<your-db-password>`, as set in `docker-compose.yml`)
 - Redis on `localhost:6379`
 
 ### 2. Configure environment variables
@@ -59,7 +59,7 @@ This starts:
 Create a `.env` file with:
 
 ```
-DATABASE_URL=postgresql://postgres:mysecretpassword@localhost:5432/dashboard_dev
+DATABASE_URL=postgresql://postgres:<your-db-password>@localhost:5432/dashboard_dev
 REDIS_HOST=localhost
 REDIS_PORT=6379
 ```
