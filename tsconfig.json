@@ -1,0 +1,49 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "types": ["node"],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "target": "ES2022",                          /* Modern ECMAScript version */
+    "module": "NodeNext",                        /* Standard for modern Node.js */
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",                          /* Source folder */
+    "outDir": "./dist",                          /* Output folder for compiled JS */
+    "esModuleInterop": true,                     /* Emits additional JavaScript for compatibility */
+    "forceConsistentCasingInFileNames": true,  /* Ensure case sensitivity rules match */
+    "strict": true,                              /* Enable all strict type-checking options */
+    "skipLibCheck": true 
+  },
+    "include": ["src/**/*"]
+}
