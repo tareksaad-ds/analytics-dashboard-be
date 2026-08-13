@@ -9,19 +9,13 @@ const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter }) as any;
 
 export class AnalyticsService {
-  
-  // 1. Overview مع الكاشينج
-  static async getOverview() {
+    static async getOverview() {
     const cacheKey = 'analytics:overview';
-
-    // 🎯 أ) افحص الكاش الأول
     const cachedData = await redisClient.get(cacheKey);
     if (cachedData) {
       console.log('⚡ Cache Hit! Serving from Redis (Overview)');
       return JSON.parse(cachedData);
     }
-
-    // 🐢 ب) لو مش موجود (Cache Miss)
     console.log('🐢 Cache Miss! Fetching Overview from PostgreSQL');
 
     const aggregateResult = await prisma.order.aggregate({
@@ -40,24 +34,18 @@ export class AnalyticsService {
       totalOrdersCount,
     };
 
-    // 💾 جـ) احفظ في Redis لمدة 60 ثانية
     await redisClient.setEx(cacheKey, 60, JSON.stringify(result));
 
     return result;
   }
 
-  // 2. Sales By Product مع الكاشينج الخاص بيها
   static async getSalesByProduct() {
     const cacheKey = 'analytics:sales-by-product';
-
-    // 🎯 أ) افحص الكاش الأول
     const cachedData = await redisClient.get(cacheKey);
     if (cachedData) {
       console.log('⚡ Cache Hit! Serving from Redis (Sales By Product)');
       return JSON.parse(cachedData);
     }
-
-    // 🐢 ب) لو مش موجود (Cache Miss)
     console.log('🐢 Cache Miss! Fetching Sales By Product from PostgreSQL');
 
     const result = await prisma.order.groupBy({
@@ -75,8 +63,6 @@ export class AnalyticsService {
         },
       },
     });
-
-    // 💾 جـ) احفظ في Redis لمدة 60 ثانية
     await redisClient.setEx(cacheKey, 60, JSON.stringify(result));
 
     return result;

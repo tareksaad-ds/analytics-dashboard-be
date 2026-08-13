@@ -15,9 +15,13 @@
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "@types/redis": "^4.0.10",
+    "bullmq": "^6.1.0",
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "pg": "^8.23.0"
+    "ioredis": "^6.0.0",
+    "nodemailer": "^9.0.5",
+    "pg": "^8.23.0",
+    "puppeteer": "^25.6.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
